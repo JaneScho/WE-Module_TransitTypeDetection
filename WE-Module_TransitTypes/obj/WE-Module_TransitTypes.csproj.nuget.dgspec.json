@@ -51,6 +51,12 @@
         "net48": {
           "framework": "net48",
           "targetAlias": "net48",
+          "dependencies": {
+            "Lib.Harmony": {
+              "target": "Package",
+              "version": "[3.0.0-rc.11, )"
+            }
+          },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308\\RuntimeIdentifierGraph.json"
         }
       }

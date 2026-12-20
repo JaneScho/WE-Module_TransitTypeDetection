@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WE-Module_TransitTypes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1d12f06797ff59b2eeb7054016452fc44907afb")]
 [assembly: System.Reflection.AssemblyProductAttribute("WE-Module_TransitTypes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WE-Module_TransitTypes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

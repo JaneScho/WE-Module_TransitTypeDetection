@@ -4,11 +4,15 @@
 	<!--Name of the mod to display to players-->
 	<DisplayName Value="WE_Module_TransitTypes" />
 	<!--Short description of the mod-->
-	<ShortDescription Value="This is a short description" />
+	<ShortDescription 
+			Value="Adds a WE static function that enables the mod to evaluate if a transport building contains 
+			a connected line that matches a specified Regex that is specified in 'lineNamePattern'"	
+	/>
 	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 	<!--LongDescription Value="This is a long description" /-->
 	<LongDescription>
-This is a long description
+		This mod adds a WE static function that enables the mod to evaluate if a transport building contains
+		a connected line that matches a specified Regex that is specified on the 'lineNamePattern' WE-Element-Variable
 	</LongDescription>
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
@@ -19,7 +23,7 @@ This is a long description
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.0" />
+	<ModVersion Value="0.1" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.0.*" />
 	<!--Dependency for the mod, can be set multiple times-->
