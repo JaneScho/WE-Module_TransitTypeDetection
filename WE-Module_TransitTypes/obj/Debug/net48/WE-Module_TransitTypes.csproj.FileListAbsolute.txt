@@ -1,0 +1,6 @@
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.csproj.AssemblyReference.cache
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.AssemblyInfoInputs.cache
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.AssemblyInfo.cs
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.csproj.CoreCompileInputs.cache
+C:\Users\janne\RiderProjects\WE-Module_TransitTypes\WE-Module_TransitTypes\obj\Debug\net48\WE-Module_TransitTypes.sourcelink.json
