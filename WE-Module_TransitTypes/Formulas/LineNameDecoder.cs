@@ -4,7 +4,7 @@ using Colossal.IO.AssetDatabase.Internal;
 using Game.Buildings;
 using Game.Common;
 using Game.Prefabs;
-using StationEntranceVisuals.BridgeWE;
+using WE_Module_TransitTypes.BridgeWE;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -21,6 +21,7 @@ namespace WE_Module_TransitTypes.Formulas
         internal const string LINE_NAME_PATTERN_VAR = "lineNamePattern";
         internal const string LINETYPE_VAR = "lineType";
         private const string SUBBUILDING_ONLY_VAR = "SUBBUILDING_ONLY";
+        private const string CURRENT_INDEX_VAR = "$idx";
 
         private static NameSystem _nameSystem;
         private static readonly Dictionary<Entity, (HashSet<LineDescriptor> desc, int frameCalcuated)> m_cacheData = [];
@@ -134,9 +135,37 @@ namespace WE_Module_TransitTypes.Formulas
          * src: https://github.com/rodrigmatrix/StationEntranceVisuals/blob/main/StationEntranceVisuals/Formulas/LinesUtils.cs
          */
         public static int GetLineCount(Entity buildingRef, Dictionary<string, string> vars) =>
-            vars.TryGetValue(LINE_NAME_PATTERN_VAR, out var lineType)
+            vars.TryGetValue(LINETYPE_VAR, out var lineType)
                 ? GetFilteredLinesList(buildingRef, lineType, !vars.ContainsKey(SUBBUILDING_ONLY_VAR)).Count
                 : -1;
+        
+        internal static HashSet<LineDescriptor> GetPatternFilteredLinesList(Entity buildingRef, Dictionary<string,
+                string> vars)
+        {
+            vars.TryGetValue((LINE_NAME_PATTERN_VAR), out var linePattern);
+            vars.TryGetValue((LINETYPE_VAR), out var lineType);
+            HashSet<LineDescriptor> lines =
+                GetFilteredLinesList(buildingRef, lineType, !vars.ContainsKey(SUBBUILDING_ONLY_VAR));
+
+            HashSet<LineDescriptor> filteredLines = new HashSet<LineDescriptor>();
+            foreach (var line in lines)
+            {
+                if (LineNameMatchesRegex(line.Acronym, linePattern))
+                {
+                    filteredLines.Add(line);
+                }
+            }
+
+            return filteredLines;
+        }
+
+        public static int GetFilteredLineCount(Entity buildingRef, Dictionary<string, string> vars)
+        {
+            HashSet<LineDescriptor> lines = GetPatternFilteredLinesList(buildingRef, vars);
+            if (lines is null)
+                return -1;
+            return lines.Count;
+        }
 
         /**
          * WE accessible static function to evaluate if the building contains a connected line with an Acronym (Name)
@@ -148,16 +177,42 @@ namespace WE_Module_TransitTypes.Formulas
             vars.TryGetValue((LINETYPE_VAR), out var lineType);
             HashSet<LineDescriptor> lines =
                 GetFilteredLinesList(buildingRef, lineType, !vars.ContainsKey(SUBBUILDING_ONLY_VAR));
-
             foreach (var line in lines)
             {
-                if (linePattern is null)
+                try
+                {
+                    if(LineNameMatchesRegex(line.Acronym, linePattern))
+                        return true;
+                }
+                catch (Exception e)
+                {
                     return false;
-                var regex = new Regex(linePattern);
-                return regex.IsMatch(line.Acronym);
+                }
             }
 
             return false;
         }
+
+        internal static bool LineNameMatchesRegex(String lineName, String regex)
+        {
+            try
+            {
+                return Regex.IsMatch(lineName, regex, RegexOptions.IgnoreCase);
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
+        }
+
+        public static LineDescriptor GetFilteredLineData(Entity buildingRef, Dictionary<string, string> vars)
+        {
+            vars.TryGetValue((LINETYPE_VAR), out var lineType);
+            vars.TryGetValue(CURRENT_INDEX_VAR, out var idxStr);
+            int.TryParse(idxStr, out int idx);
+            HashSet<LineDescriptor> linesList = GetPatternFilteredLinesList(buildingRef, vars);
+            return linesList.ElementAt(idx);
+        }
+            
     }
 }

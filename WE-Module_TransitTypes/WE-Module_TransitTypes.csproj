@@ -1,11 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <LangVersion>12</LangVersion>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>12.0</LangVersion>
         <Configurations>Debug;Release</Configurations>
+        <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
         <!--The file where mod information which is required for publishing mod on PDX mods are stored-->
         <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
     </PropertyGroup>
-
+ 
     <!--Imports must be after PropertyGroup block-->
     <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props"/>
     <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets"/>
@@ -58,7 +60,47 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" />
+        <PackageReference Include="Lib.Harmony" Version="2.3.3" />
     </ItemGroup>
 
+
+
+    <!-- From Klyte45's Cities Skylines 2 Build Files for Write Everywhere https://github.com/klyte45/CS2-BuildFiles/tree/084d92c7105476e2d912593ced5634b4cfad2bd2
+    Add this project as git submodule. Then import the targets file via path.
+    You also can just copy the targets file to your project, but you won't get fixes automatically when changed on this repo.
+    -->
+    <Import Project="$(SolutionDir)_Build\belzont_public.targets" />
+
+    <!--Mod basic data-->
+    <PropertyGroup>
+        <IsBelzontCommonsMod>false</IsBelzontCommonsMod> <!-- Only use "true" if using the Belzont Commons library. It's true by default -->
+        <ModId>00000</ModId> <!-- PDXMods ID -->
+        <Version>0.1.0.0</Version> <!-- Mod DLL version - must follow the pattern A.B.C.D -->
+        <GameVersion>1.1.*</GameVersion> <!-- The game version supported, as described on PDXMods development wiki -->
+        <ThumbnailPath>Properties/Thumbnail.png</ThumbnailPath><!-- Location of the thumbnail relative to this project -->
+        <DisplayName>Mod Name</DisplayName><!-- Display name of the mod -->
+        <ShortDescription>A description</ShortDescription><!-- Short description of the mod -->
+        <ForumLink>https://forum.paradoxplaza.com/forum/threads/AAAA-AAAA-aaaa/</ForumLink> <!-- Thread of the mod in the PDX Forums, if applicable (leave empty if not) -->
+        <!-- Social media links supported by PublishSettings.xml goes here. All them are optional -->
+        <GitHubLink>aaaaa</GitHubLink>
+        <BMACLink>bbbbbb</BMACLink>
+        <CrowdinLink>cccccc</CrowdinLink>
+        <TwitterLink>dddddd</TwitterLink>
+        <YoutubeLink>eeeeee</YoutubeLink>
+        <KofiLink>fffffff</KofiLink>
+    </PropertyGroup>
+
+    <!--Mod multiple value data-->
+    <ItemGroup>
+        <ModTag Include="Code Mod" /><!-- Use semicolon to separate the tags -->
+        <Screenshots Include="Screenshots/*.jpg" /><!-- Suggested to have a folder where the images are left -->
+
+        <!-- The dependency block is optional and might be repeated serveral times. Example for EUIS dependency: -->
+        <Dependency Include="EUIS">
+            <ModId>74151</ModId>
+            <DisplayName>Extra UI Screens</DisplayName>
+        </Dependency>
+
+    </ItemGroup>
+    
 </Project>

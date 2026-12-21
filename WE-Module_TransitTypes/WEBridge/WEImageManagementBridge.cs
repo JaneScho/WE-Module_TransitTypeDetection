@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Reflection;
 
-namespace StationEntranceVisuals.BridgeWE
+namespace WE_Module_TransitTypes.BridgeWE
 {
     public static class WEImageManagementBridge
     {

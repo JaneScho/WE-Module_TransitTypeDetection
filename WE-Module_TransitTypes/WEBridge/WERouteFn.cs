@@ -1,7 +1,7 @@
 ﻿using System;
 using Unity.Entities;
 
-namespace StationEntranceVisuals.BridgeWE
+namespace WE_Module_TransitTypes.BridgeWE
 {
     public static class WERouteFn
     {
