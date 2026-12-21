@@ -1,40 +1,19 @@
-﻿<Publish>
-	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
-	<ModId Value="" />
-	<!--Name of the mod to display to players-->
-	<DisplayName Value="WE_Module_TransitTypes" />
-	<!--Short description of the mod-->
-	<ShortDescription 
-			Value="Adds a WE static function that enables the mod to evaluate if a transport building contains 
-			a connected line that matches a specified Regex that is specified in 'lineNamePattern'"	
-	/>
-	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
-	<!--LongDescription Value="This is a long description" /-->
-	<LongDescription>
-		This mod adds a WE static function that enables the mod to evaluate if a transport building contains
-		a connected line that matches a specified Regex that is specified on the 'lineNamePattern' WE-Element-Variable
-	</LongDescription>
-	<!--Thumbnail-->
-	<Thumbnail Value="Properties/Thumbnail.png" />
-	<!--Screenshot, can be set multiple times-->
-	<Screenshot Value="" />
-	<!--Tag, can be set multiple times-->
-	<Tag Value="" />
-	<!--Link to the forum post where the mod can be discussed-->
-	<ForumLink Value="" />
-	<!--Version of the mod-->
-	<ModVersion Value="0.1" />
-	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.0.*" />
-	<!--Dependency for the mod, can be set multiple times-->
-	<Dependency Id="92908" ModVersion="" DisplayName="Write Everywhere" />
-	<Dependency Id="75426" />
-	<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
-	<RequiredDLC Value="" />
-	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog Value="" />
-	<!--<ChangeLog>
-	</ChangeLog>-->
-	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-	<ExternalLink Type="" Url="" />
+<Publish>
+  <ModId Value="00000" />
+  <DisplayName Value="Mod Name" />
+  <ShortDescription Value="A description" />
+  <LongDescription />
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/AAAA-AAAA-aaaa/" />
+  <ModVersion Value="0.1.0.0" />
+  <GameVersion Value="1.1.*" />
+  <ChangeLog />
+  <Tag Value="Code Mod" />
+  <Dependency Id="74151" ModVersion="" DisplayName="Extra UI Screens" />
+  <ExternalLink Type="github" Url="aaaaa" />
+  <ExternalLink Type="youtube" Url="eeeeee" />
+  <ExternalLink Type="kofi" Url="fffffff" />
+  <ExternalLink Type="buymeacoffee" Url="bbbbbb" />
+  <ExternalLink Type="crowdin" Url="cccccc" />
+  <ExternalLink Type="twitter" Url="dddddd" />
 </Publish>

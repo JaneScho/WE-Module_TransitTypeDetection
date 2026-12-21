@@ -69,7 +69,7 @@
     Add this project as git submodule. Then import the targets file via path.
     You also can just copy the targets file to your project, but you won't get fixes automatically when changed on this repo.
     -->
-    <Import Project="$(SolutionDir)_Build\belzont_public.targets" />
+    <Import Project="$(SolutionDir)CS2-BuildFiles\belzont_public.targets" />
 
     <!--Mod basic data-->
     <PropertyGroup>
